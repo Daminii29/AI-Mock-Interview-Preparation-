@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — PrepVision AI Mock Interview Platform</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-hero">
+      <div class="brand">
+        <div class="brand-mark">PV</div>
+        <div>
+          <h1>PrepVision AI</h1>
+          <p>Mock Interview Studio</p>
+        </div>
+      </div>
+      <h2>Sharpen every interview dimension with AI coaching.</h2>
+      <p class="muted">
+        Practice live webcam mock interviews, daily domain quizzes, quantitative &amp; logical aptitude,
+        technical architecture depth, and STAR behavioral storytelling in one workspace.
+      </p>
+      <ul class="auth-highlights">
+        <li>Live webcam lighting, framing &amp; presence analysis</li>
+        <li>Domain-calibrated technical &amp; aptitude drills</li>
+        <li>Daily quiz streaks &amp; readiness analytics</li>
+      </ul>
+    </div>
+
+    <div class="card auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button id="tabLoginBtn" class="auth-tab active" type="button">Sign In</button>
+        <button id="tabRegisterBtn" class="auth-tab" type="button">Create Account</button>
+      </div>
+
+      <div id="authErrorBox" class="auth-error hidden" role="alert"></div>
+
+      <!-- Sign In Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-row">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+        </div>
+        <button id="loginSubmitBtn" class="btn btn-primary auth-submit" type="submit">Sign In</button>
+      </form>
+
+      <!-- Registration Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-row">
+          <label for="regName">Full Name</label>
+          <input id="regName" type="text" autocomplete="name" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-row">
+          <label for="regEmail">Email Address</label>
+          <input id="regEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters" />
+        </div>
+        <div class="form-row">
+          <label for="regDomain">Target Interview Domain</label>
+          <select id="regDomain"></select>
+        </div>
+        <button id="registerSubmitBtn" class="btn btn-primary auth-submit" type="submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

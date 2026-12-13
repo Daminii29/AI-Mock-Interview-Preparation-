@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepVision AI — Domain Mock Interview &amp; Readiness Platform</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PV</div>
+        <div>
+          <h1>PrepVision AI</h1>
+          <p>Mock Interview Studio</p>
+        </div>
+      </div>
+
+      <div class="domain-picker-box">
+        <label for="domainSelect">Target Domain</label>
+        <select id="domainSelect"></select>
+        <p id="domainTagline" class="domain-tagline"></p>
+      </div>
+
+      <nav class="nav-menu" aria-label="Platform Modules">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Readiness Hub</span>
+        </button>
+        <button class="nav-item" data-tab="webcam">
+          <span class="nav-icon">🎥</span>
+          <span>Webcam Interview</span>
+        </button>
+        <button class="nav-item" data-tab="daily-quiz">
+          <span class="nav-icon">🔥</span>
+          <span>Daily Quiz</span>
+        </button>
+        <button class="nav-item" data-tab="aptitude">
+          <span class="nav-icon">🧠</span>
+          <span>Aptitude Trainer</span>
+        </button>
+        <button class="nav-item" data-tab="technical">
+          <span class="nav-icon">⚙️</span>
+          <span>Technical Lab</span>
+        </button>
+        <button class="nav-item" data-tab="soft-skills">
+          <span class="nav-icon">💬</span>
+          <span>Soft Skills &amp; STAR</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stat-pill">
+          <span>Daily Streak</span>
+          <strong id="sidebarStreak">0 days</strong>
+        </div>
+        <div class="stat-pill">
+          <span>Total XP</span>
+          <strong id="sidebarXp">0 XP</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Readiness Hub</h2>
+          <p id="pageSubtitle">Track your cross-domain interview readiness across all practice modules.</p>
+        </div>
+        <div class="topbar-badges">
+          <div class="readiness-pill">
+            <span>Readiness Score</span>
+            <strong id="headerReadiness">0%</strong>
+          </div>
+          <div class="user-badge">
+            <div>
+              <strong id="currentUserName">{{ user.full_name }}</strong>
+              <span id="currentUserEmail">{{ user.email }}</span>
+            </div>
+            <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Module 1: Readiness Hub / Dashboard -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="card kpi-card accent-card">
+            <span class="kpi-label">Overall Readiness</span>
+            <div class="kpi-value" id="dashReadiness">0%</div>
+            <p class="kpi-sub">Blended score across active modules</p>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Daily Streak</span>
+            <div class="kpi-value" id="dashStreak">0 days</div>
+            <p class="kpi-sub">Completed daily quizzes: <span id="dashDailyCount">0</span></p>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Mock Interviews</span>
+            <div class="kpi-value" id="dashInterviews">0</div>
+            <p class="kpi-sub">Webcam &amp; rubric sessions started</p>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Total XP</span>
+            <div class="kpi-value" id="dashXp">0</div>
+            <p class="kpi-sub">Daily quiz average: <span id="dashDailyAvg">0%</span></p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Module Mastery Breakdown</h3>
+              <button class="btn btn-ghost btn-sm" id="refreshDashBtn">Refresh</button>
+            </div>
+            <div id="moduleBreakdown" class="module-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Domain Focus Pillars</h3>
+            </div>
+            <div id="domainPillars" class="pillars-wrap"></div>
+            <h4 class="subhead">Recent Practice Activity</h4>
+            <div id="recentAttempts" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 2: Webcam AI Mock Interview Studio -->
+      <section id="tab-webcam" class="tab-panel">
+        <div class="webcam-layout">
+          <div class="card webcam-stage">
+            <div class="card-header">
+              <h3>Live Webcam &amp; Voice Studio</h3>
+              <div class="btn-group">
+                <button id="startCamBtn" class="btn btn-primary btn-sm">Enable Webcam</button>
+                <button id="stopCamBtn" class="btn btn-ghost btn-sm" disabled>Stop</button>
+                <button id="analyzeFrameBtn" class="btn btn-secondary btn-sm" disabled>Analyze Frame</button>
+              </div>
+            </div>
+
+            <div class="video-frame">
+              <video id="webcamVideo" autoplay muted playsinline></video>
+              <canvas id="snapshotCanvas" class="hidden"></canvas>
+              <div id="webcamPlaceholder" class="webcam-placeholder">
+                <p>Click <strong>Enable Webcam</strong> to preview lighting, framing, and record mock answers.</p>
+                <small>Camera unavailable or denied? You can still run full mock interviews via voice/text.</small>
+              </div>
+              <div class="cam-overlay-badges">
+                <span id="camPresenceBadge" class="badge badge-neutral">Camera Idle</span>
+                <span id="camLightingBadge" class="badge badge-neutral">Lighting: —</span>
+                <span id="recordingBadge" class="badge badge-danger hidden">● REC</span>
+              </div>
+            </div>
+
+            <div class="meter-row">
+              <span>Mic Level</span>
+              <div class="audio-meter"><div id="audioLevelBar" class="audio-meter-fill"></div></div>
+              <button id="speechToggleBtn" class="btn btn-ghost btn-sm">🎙️ Voice-to-Text</button>
+            </div>
+
+            <div id="visionFeedbackBox" class="vision-box">
+              <strong>AI Camera Coach:</strong> Enable webcam and click <em>Analyze Frame</em> (or start an interview for periodic checks).
+            </div>
+
+            <div id="playbackWrap" class="playback-wrap hidden">
+              <label>Last Recorded Answer Playback:</label>
+              <video id="recordedPlayback" controls playsinline></video>
+            </div>
+          </div>
+
+          <div class="card interview-console">
+            <div id="interviewSetup">
+              <h3>Start Webcam Mock Interview</h3>
+              <p class="muted">Curated multi-round simulation: Technical Deep-Dive, Architecture, Behavioral STAR, and Analytical Reasoning.</p>
+              <div class="form-row">
+                <label for="candidateNameInput">Candidate Name</label>
+                <input id="candidateNameInput" type="text" placeholder="e.g., Alex Morgan" value="{{ user.full_name }}" />
+              </div>
+              <div class="form-row">
+                <label for="difficultySelect">Target Level</label>
+                <select id="difficultySelect">
+                  <option value="entry">Entry / Junior</option>
+                  <option value="mid" selected>Mid-Level</option>
+                  <option value="senior">Senior / Lead</option>
+                </select>
+              </div>
+              <button id="startInterviewBtn" class="btn btn-primary">Launch Interview Session</button>
+            </div>
+
+            <div id="interviewActive" class="hidden">
+              <div class="card-header">
+                <span id="interviewRoundBadge" class="badge badge-accent">Round 1</span>
+                <span id="interviewTimer" class="timer-pill">00:00</span>
+              </div>
+              <h4 id="interviewTopic" class="subhead"></h4>
+              <p id="interviewPrompt" class="question-prompt"></p>
+
+              <div class="form-row">
+                <label for="interviewAnswerInput">Your Answer (Live Voice Transcript or Typed)</label>
+                <textarea id="interviewAnswerInput" rows="6" placeholder="Speak using Voice-to-Text or type your structured response here..."></textarea>
+              </div>
+
+              <div class="btn-group">
+                <button id="submitInterviewAnswerBtn" class="btn btn-primary">Submit &amp; Evaluate Answer</button>
+                <button id="nextInterviewQuestionBtn" class="btn btn-secondary hidden">Next Question →</button>
+                <button id="finishInterviewBtn" class="btn btn-ghost">View Final Report</button>
+              </div>
+
+              <div id="interviewFeedbackCard" class="feedback-card hidden"></div>
+            </div>
+
+            <div id="interviewReportCard" class="hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 3: Daily Quiz & Streak Engine -->
+      <section id="tab-daily-quiz" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Daily Domain Challenge</h3>
+              <p class="muted">5 curated cross-skill questions refreshed daily for <strong id="dailyDomainLabel"></strong>.</p>
+            </div>
+            <div class="badge badge-accent" id="dailyDateBadge">Today</div>
+          </div>
+          <div id="dailyQuizContainer"></div>
+          <div class="actions-bar">
+            <button id="submitDailyQuizBtn" class="btn btn-primary">Submit Daily Quiz</button>
+          </div>
+          <div id="dailyQuizResult" class="feedback-card hidden"></div>
+        </div>
+      </section>
+
+      <!-- Module 4: Aptitude & Reasoning Trainer -->
+      <section id="tab-aptitude" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Aptitude &amp; Analytical Reasoning</h3>
+              <p class="muted">Quantitative, Logical, Verbal &amp; Data Interpretation drills.</p>
+            </div>
+            <div class="filter-bar">
+              <select id="aptitudeCategorySelect">
+                <option value="all">All Categories</option>
+                <option value="quantitative">Quantitative</option>
+                <option value="logical">Logical Reasoning</option>
+                <option value="data_interpretation">Data Interpretation</option>
+                <option value="verbal">Verbal &amp; Concepts</option>
+              </select>
+              <span id="aptitudeTimer" class="timer-pill">00:00</span>
+            </div>
+          </div>
+          <div id="aptitudeContainer"></div>
+          <div class="actions-bar">
+            <button id="submitAptitudeBtn" class="btn btn-primary">Grade Aptitude Drill</button>
+          </div>
+          <div id="aptitudeResult" class="feedback-card hidden"></div>
+        </div>
+      </section>
+
+      <!-- Module 5: Technical Knowledge Lab -->
+      <section id="tab-technical" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Domain Technical Knowledge Lab</h3>
+              <p class="muted">Evaluate system design, core mechanisms, and domain fundamentals with AI rubric grading.</p>
+            </div>
+          </div>
+          <div id="technicalContainer" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- Module 6: Soft Skills & Behavioral Coach -->
+      <section id="tab-soft-skills" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Soft Skills &amp; STAR Behavioral Coach</h3>
+              <p class="muted">Practice Situation–Task–Action–Result storytelling with filler-word and clarity diagnostics.</p>
+            </div>
+          </div>
+          <div id="softSkillsContainer" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
