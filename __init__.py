@@ -1,1 +1,1 @@
-"""API routes package."""
+"""Test suite package."""
